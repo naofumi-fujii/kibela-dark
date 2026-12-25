@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Kibela Dark",
+  "version": "1.0.0",
+  "description": "Kibela を暗い配色で表示する。ツールバーのアイコンで切り替える",
+  "permissions": ["storage"],
+  "action": { "default_title": "Kibela の暗い配色を切り替える" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.kibe.la/*"],
+      "css": ["dark.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
